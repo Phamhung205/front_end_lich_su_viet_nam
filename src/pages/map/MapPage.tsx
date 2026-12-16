@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { CalendarDays, MapPin } from 'lucide-react';
 import PageHero from '../../components/common/PageHero';
+import HeritageImage from '../../components/common/HeritageImage';
+import { getImageByPath } from '../../data/imageLibrary';
 import VietnamMap, { pinPosition } from '../../components/common/VietnamMap';
 
 type Region = 'Bắc' | 'Trung' | 'Nam';
@@ -27,11 +29,26 @@ const sites: { name: string; place: PlaceId; city: string; year: string; desc: s
   { name: 'Địa đạo Củ Chi', place: 'cuchi', city: 'TP. Hồ Chí Minh', year: '1948', desc: 'Hệ thống đường hầm nhiều tầng dùng trong kháng chiến.' },
 ];
 
+// Ảnh có sẵn trong public/images; ảnh chưa được chép vào sẽ hiện khung chờ
+const siteImages: Record<string, string> = {
+  'Hoàng thành Thăng Long': '/images/landmarks/hoang-thanh-thang-long.jpg',
+  'Văn Miếu – Quốc Tử Giám': '/images/landmarks/van-mieu-quoc-tu-giam.jpg',
+  'Sông Bạch Đằng': '/images/events/x-e-bach-dang-co.jpg',
+  'Điện Biên Phủ': '/images/museum/anh-tu-lieu-dien-bien-phu.jpg',
+  'Cố đô Huế': '/images/landmarks/co-do-hue.jpg',
+  'Địa đạo Củ Chi': '/images/periods/x-45-cuchi.jpg',
+  'Nhà tù Hỏa Lò': '/images/landmarks/nha-tu-hoa-lo.jpg',
+  'Chùa Bái Đính': '/images/landmarks/chua-bai-dinh.jpg',
+};
+
 const filters = ['Tất cả', 'Bắc', 'Trung', 'Nam'] as const;
 
 export default function MapPage() {
   const [region, setRegion] = useState<(typeof filters)[number]>('Tất cả');
   const [selected, setSelected] = useState(sites[0]);
+
+  const photo = siteImages[selected.name];
+  const credit = photo ? getImageByPath(photo) : undefined;
 
   const inRegion = (id: PlaceId) => region === 'Tất cả' || places[id].region === region;
   const visible = sites.filter((s) => inRegion(s.place));
@@ -95,6 +112,18 @@ export default function MapPage() {
             </div>
 
             <div aria-live="polite" className="mt-5 rounded-md border border-[#C9A45C]/60 bg-paper-alt p-5">
+              {photo && (
+                <figure className="mb-4">
+                  <HeritageImage key={photo} src={photo} alt={credit?.alt ?? selected.name} className="h-48 rounded-md"
+                    fallback={<div className="flex h-48 items-center justify-center rounded-md border border-dashed border-line text-sm text-ink-soft">Chưa có ảnh</div>}
+                  />
+                  {credit && (
+                    <figcaption className="mt-1 text-xs text-ink-soft">
+                      Ảnh: <a href={credit.sourceUrl} target="_blank" rel="noreferrer" className="underline">{credit.author}</a>, {credit.license}
+                    </figcaption>
+                  )}
+                </figure>
+              )}
               <h2 className="font-display text-2xl font-bold">{selected.name}</h2>
               <p className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-ink-soft">
                 <span className="flex items-center gap-1.5"><MapPin className="h-4 w-4" />{selected.city}</span>

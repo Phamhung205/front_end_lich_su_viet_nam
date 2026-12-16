@@ -14,6 +14,7 @@ export const museumItems: MuseumItem[] = [
   },
   {
     id: 'bia-do-ton',
+    image: '/images/museum/bia-do-ton.jpg',
     name: 'Bia Đô Tôn',
     origin: 'TP. Hà Nội',
     period: 'Đời vua Đinh Tiên Hoàng (thế kỷ X)',
@@ -24,6 +25,7 @@ export const museumItems: MuseumItem[] = [
   },
   {
     id: 'banh-xe-nuoc',
+    image: '/images/museum/tuong-mau-lieu-hanh.jpg',
     name: 'Tượng Mẫu Liễu Hạnh',
     origin: 'Làng Đào Sách, Hà Nam',
     period: 'Thời nhà Nguyễn',
@@ -34,6 +36,7 @@ export const museumItems: MuseumItem[] = [
   },
   {
     id: 'chuong-chua-keo',
+    image: '/images/museum/chuong-chua-keo.jpg',
     name: 'Chuông chùa Keo',
     origin: 'Vũ Thư, Thái Bình',
     period: 'Thời Lê (thế kỷ XVI)',
@@ -44,6 +47,7 @@ export const museumItems: MuseumItem[] = [
   },
   {
     id: 'banh-xe-hoang-thanh-thang-long',
+    image: '/images/museum/manh-gom-hoa-lam.jpg',
     name: 'Mảnh gốm hoa lam cổ',
     origin: 'Hoàng thành Thăng Long',
     period: 'Thế kỷ XIV – XV',
