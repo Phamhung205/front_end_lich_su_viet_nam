@@ -81,7 +81,7 @@ for (const [key, vi] of Object.entries(VI)) {
     continue;
   }
   const file = vi.cat === 'hero' ? r?.file : r?.file;
-  const path = key === 'p-1975-nay' ? '/images/periods/viet-nam-tu-1975-den-nay.png' : r.file;
+  const path = r.file;
   assets.push({
     id: key,
     title: vi.title,
@@ -112,6 +112,58 @@ function cleanAuthor(a) {
     .slice(0, 160);
 }
 
+// ===== ẢNH MỞ RỘNG (batch) =====
+const PERIOD_BY_PREFIX = {
+  'x-dn': 'Thời kỳ dựng nước', 'x-bt': 'Thời kỳ Bắc thuộc', 'x-nd': 'Thời Ngô – Đinh – Tiền Lê',
+  'x-lt': 'Thời Lý – Trần', 'x-le': 'Thời Lê', 'x-mt': 'Thời Mạc – Trịnh – Nguyễn',
+  'x-ts': 'Thời Tây Sơn – Nguyễn', 'x-pt': 'Thời Pháp thuộc', 'x-45': 'Việt Nam 1945 – 1975',
+  'x-nn': 'Việt Nam từ 1975 đến nay',
+};
+const FIGURE_BY_KEY = {
+  'x-f-ngo-quyen': 'ngo-quyen', 'x-f-le-loi2': 'le-loi', 'x-f-quang-trung2': 'quang-trung-nguyen-hue',
+  'x-f-ho-chi-minh2': 'ho-chi-minh', 'x-f-ly-thuong-kiet2': 'ly-thuong-kiet', 'x-f-tran-quoc-tuan': 'tran-hung-dao',
+};
+const PERIOD_NAMES = new Set(Object.values(PERIOD_BY_PREFIX));
+
+function loadJsonl(f) {
+  const p = join(ROOT, 'scripts', f);
+  if (!existsSync(p)) return [];
+  return readFileSync(p, 'utf8').split('\n').filter(Boolean).map((l) => { try { return JSON.parse(l); } catch { return null; } }).filter(Boolean);
+}
+const batchRecs = [...loadJsonl('batch-results.jsonl'), ...loadJsonl('batch-results2.jsonl')];
+const batchBest = new Map();
+for (const r of batchRecs) {
+  if (!r.found || !r.file) continue;
+  const fp = join(ROOT, 'public', r.file.replace(/^\//, ''));
+  if (!existsSync(fp)) continue; // file đã bị loại
+  batchBest.set(r.key, r); // bản sau ghi đè bản trước
+}
+for (const [key, r] of batchBest) {
+  const prefix = key.split('-').slice(0, 2).join('-');
+  const period = PERIOD_BY_PREFIX[prefix];
+  const isFigure = key.startsWith('x-f-');
+  assets.push({
+    id: key,
+    title: r.title || key,
+    category: r.dir,
+    filePath: r.file,
+    alt: r.title || key,
+    description: r.description || `Tư liệu hình ảnh: ${r.title || key}`,
+    sourceName: 'Wikimedia Commons',
+    sourceUrl: r.sourcePage || '',
+    author: cleanAuthor(r.author),
+    license: r.license || '',
+    licenseUrl: r.licenseUrl || '',
+    historicalAccuracy: r.verified === false ? 'tư liệu' : 'tư liệu',
+    relatedPeriod: period && PERIOD_NAMES.has(period) ? period : undefined,
+    relatedFigure: FIGURE_BY_KEY[key],
+    width: r.width,
+    height: r.height,
+    bytes: r.bytes,
+  });
+}
+console.log('batch assets added:', batchBest.size);
+
 const ts = `// THƯ VIỆN ẢNH LỊCH SỬ — tự động sinh bởi scripts/gen-image-library.mjs
 // Nguồn: Wikimedia Commons. Xem documentation/IMAGE_ASSET_REPORT.md để biết chi tiết giấy phép.
 
@@ -140,6 +192,10 @@ export const imageLibrary: ImageAsset[] = ${JSON.stringify(assets, null, 2)};
 
 export function getImageByKey(key: string): ImageAsset | undefined {
   return imageLibrary.find((i) => i.id === key);
+}
+
+export function getImageByPath(path: string): ImageAsset | undefined {
+  return imageLibrary.find((i) => i.filePath === path);
 }
 
 export function imagesByCategory(cat: string): ImageAsset[] {

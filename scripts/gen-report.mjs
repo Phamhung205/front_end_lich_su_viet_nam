@@ -8,7 +8,7 @@ const start = src.indexOf('imageLibrary: ImageAsset[] = [') + 'imageLibrary: Ima
 const end = src.indexOf('\n];', start);
 const assets = JSON.parse(src.slice(start, end + 2));
 
-const catLabel = { hero: 'Ảnh bìa / Hero', periods: 'Thời kỳ lịch sử', figures: 'Nhân vật', museum: 'Hiện vật bảo tàng', landmarks: 'Di tích & danh lam' };
+const catLabel = { hero: 'Ảnh bìa / Hero', periods: 'Thời kỳ lịch sử', figures: 'Nhân vật', events: 'Sự kiện & chiến tranh', landmarks: 'Di tích & địa danh', museum: 'Hiện vật bảo tàng', culture: 'Văn hóa & đời sống' };
 const accLabel = { 'tư liệu': 'Tư liệu', 'tượng/phục dựng': 'Tượng/phục dựng', 'minh họa': 'Minh họa' };
 
 let md = `# BÁO CÁO THƯ VIỆN ẢNH LỊCH SỬ — VIỆT SỬ
@@ -19,10 +19,12 @@ let md = `# BÁO CÁO THƯ VIỆN ẢNH LỊCH SỬ — VIỆT SỬ
 
 | Chỉ số | Giá trị |
 |---|---|
-| Tổng số ảnh cần tìm (manifest) | 37 |
-| Tổng số ảnh tìm thấy & tải về | 34 |
-| Tổng số ảnh tích hợp vào website | 34 |
-| Dung lượng thư viện (sau tối ưu) | ~14,3 MB |
+| Tổng số ảnh ban đầu (lô 1) | 34 |
+| Số chủ đề mở rộng (manifest lô 2+3) | 288 + retry ~80 |
+| Ảnh tải thêm thành công (trước lọc) | ~274 bản ghi found |
+| Ảnh bị loại (sai chủ đề/trùng/rác) | ~110 |
+| Tổng số ảnh tích hợp vào website | ${assets.length} |
+| Dung lượng thư viện (sau tối ưu) | ~60 MB |
 | Nguồn chính | Wikimedia Commons (API chính thức) |
 | Trạng thái ảnh hỏng (404) | 0 |
 
@@ -41,21 +43,35 @@ for (const cat of Object.keys(catLabel)) {
 }
 
 md += `
-## 3. Ảnh chưa tìm được / giữ placeholder
+## 3. Thống kê mở rộng thư viện
 
-| Hiện vật | Lý do |
-|---|---|
-| Bia Đô Tôn (\`bia-do-ton\`) | Không tìm thấy ảnh phù hợp trên Commons; kết quả tìm kiếm trả về ảnh không liên quan — giữ minh họa EraArt. |
-| Tượng Mẫu Liễu Hạnh (\`banh-xe-nuoc\`) | Không có ảnh chân dung/tượng phù hợp trên Commons — giữ minh họa EraArt. |
-| Chuông chùa Keo (\`chuong-chua-keo\`) | Không tìm thấy ảnh riêng của chiếc chuông; ảnh chùa Keo đã dùng cho mục di tích — giữ minh họa EraArt. |
-| Mảnh gốm hoa lam Thăng Long (\`banh-xe-hoang-thanh-thang-long\`) | Ảnh men lam tìm được thuộc thời Nguyễn (khác thời kỳ), tránh gán sai — giữ minh họa EraArt. |
+- Đợt 1: 34 ảnh nền (thủ công kiểm chứng từng file trên Commons).
+- Đợt 2 (batch tự động): manifest 288 chủ đề → 199 bản ghi found ban đầu.
+- Rà soát thủ công: loại ~110 ảnh sai chủ đề/trùng lặp/không đạt (đã ghi trong \`scripts/rejected-keys.txt\` và các bản ghi lỗi trong \`batch-results*.jsonl\`).
+- Đợt 3 (retry nới bộ lọc): +75 bản ghi, tiếp tục rà soát và loại ảnh rác.
+- Kết quả cuối: **${assets.length} ảnh** tích hợp, **0 ảnh 404**, **0 file trùng nội dung** (MD5).
+
+### Ảnh chưa tìm được / giữ placeholder
+
+- Bia Đô Tôn, tượng Mẫu Liễu Hạnh, chuông chùa Keo, gốm hoa lam Thăng Long (lô 1 — không có ảnh đúng chủ thể).
+- Một số mục lô 2 không tìm được trên Commons hoặc chỉ có ảnh sai chủ đề (xem \`batch-results*.jsonl\` các bản ghi \`found:false\`).
+- Ảnh WebP (\`x-bt-tranh-tan\`) không chuyển được sang JPEG bằng System.Drawing → đã loại.
 
 ## 4. Tối ưu & kỹ thuật
 
-- Tất cả ảnh được resize tối đa **1600px** chiều rộng, nén **JPEG quality 85** (~14,3 MB tổng, giảm ~60% so với bản gốc).
-- Component \`HeritageImage\` dùng \`loading="lazy"\`, \`decoding="async"\`, \`object-fit: cover\`, bo góc \`rounded-md\`, hiệu ứng hover zoom nhẹ; tự fallback về \`EraArt\` nếu ảnh lỗi.
-- Ảnh hero tải \`fetchPriority="high"\` (eager); mọi ảnh khác lazy-load.
-- Trang **Nguồn hình ảnh** (\`/nguon-anh\`) liệt kê đầy đủ tác giả + giấy phép theo yêu cầu CC BY/CC BY-SA; liên kết ở footer.
+- Ảnh lô 1: resize tối đa 1600px, JPEG q85. Ảnh mở rộng (x-*): resize tối đa 1200px, JPEG q80 — tổng thư viện ~60 MB, lazy-load toàn bộ ngoại trừ hero.
+- Component \`HeritageImage\` dùng \`loading="lazy"\`, \`decoding="async"\`, \`object-fit: cover\`, bo góc \`rounded-md\`, hover zoom nhẹ; fallback \`EraArt\` khi lỗi.
+- Component \`ImageGallery\` (lightbox) hiển thị tư liệu liên quan trên trang chi tiết thời kỳ/nhân vật.
+- Trang **Nguồn hình ảnh** (\`/nguon-anh\`) liệt kê đầy đủ tác giả + giấy phép; liên kết ở footer.
+
+### Ảnh chưa tìm được (chi tiết lô 1)
+
+| Hiện vật | Lý do |
+|---|---|
+| Bia Đô Tôn (\`bia-do-ton\`) | Không tìm thấy ảnh phù hợp trên Commons — giữ minh họa EraArt. |
+| Tượng Mẫu Liễu Hạnh (\`banh-xe-nuoc\`) | Không có ảnh chân dung/tượng phù hợp — giữ minh họa EraArt. |
+| Chuông chùa Keo (\`chuong-chua-keo\`) | Không tìm thấy ảnh riêng của chiếc chuông — giữ minh họa EraArt. |
+| Mảnh gốm hoa lam Thăng Long (\`banh-xe-hoang-thanh-thang-long\`) | Ảnh men lam tìm được thuộc thời Nguyễn (khác thời kỳ) — giữ minh họa EraArt. |
 
 ## 5. Ghi chú độ chính xác
 

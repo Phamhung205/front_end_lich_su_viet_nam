@@ -3,7 +3,8 @@ import { ArrowLeft, ArrowRight, Clock } from 'lucide-react';
 import PageHero from '../../components/common/PageHero';
 import EraArt from '../../components/common/EraArt';
 import HeritageImage from '../../components/common/HeritageImage';
-import { getImageByPath } from '../../data/imageLibrary';
+import { getImageByPath, imageLibrary } from '../../data/imageLibrary';
+import ImageGallery from '../../components/common/ImageGallery';
 import { periods, getPeriodBySlug } from '../../data/periods';
 
 export default function HistoryDetailPage() {
@@ -22,6 +23,7 @@ export default function HistoryDetailPage() {
   }
 
   const others = periods.filter((p) => p.slug !== period.slug).slice(0, 3);
+  const gallery = imageLibrary.filter((i) => i.relatedPeriod === period.name && i.filePath !== period.image);
 
   return (
     <article>
@@ -91,6 +93,8 @@ export default function HistoryDetailPage() {
             </div>
           </aside>
         </div>
+
+        <ImageGallery images={gallery} title={`Tư liệu hình ảnh — ${period.name}`} />
       </div>
     </article>
   );

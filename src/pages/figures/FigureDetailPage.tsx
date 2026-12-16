@@ -2,7 +2,8 @@ import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import PageHero from '../../components/common/PageHero';
 import HeritageImage from '../../components/common/HeritageImage';
-import { getImageByPath } from '../../data/imageLibrary';
+import { getImageByPath, imageLibrary } from '../../data/imageLibrary';
+import ImageGallery from '../../components/common/ImageGallery';
 import { figures, getFigureBySlug } from '../../data/figures';
 
 export default function FigureDetailPage() {
@@ -21,6 +22,7 @@ export default function FigureDetailPage() {
   }
 
   const others = figures.filter((f) => f.slug !== figure.slug).slice(0, 4);
+  const gallery = imageLibrary.filter((i) => i.relatedFigure === figure.slug && i.filePath !== figure.image);
 
   return (
     <article>
@@ -68,6 +70,8 @@ export default function FigureDetailPage() {
             <ArrowLeft className="h-4 w-4" /> Tất cả nhân vật
           </Link>
         </div>
+
+        <ImageGallery images={gallery} title={`Tư liệu hình ảnh — ${figure.name}`} />
       </div>
     </article>
   );

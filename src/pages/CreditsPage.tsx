@@ -6,8 +6,10 @@ const categoryLabel: Record<string, string> = {
   hero: 'Ảnh bìa trang chủ',
   periods: 'Ảnh thời kỳ lịch sử',
   figures: 'Ảnh nhân vật',
+  events: 'Sự kiện & chiến tranh',
+  landmarks: 'Di tích & địa danh',
   museum: 'Hiện vật & tư liệu bảo tàng',
-  landmarks: 'Di tích & danh lam',
+  culture: 'Văn hóa & đời sống',
 };
 
 const accuracyLabel: Record<string, string> = {
@@ -17,7 +19,7 @@ const accuracyLabel: Record<string, string> = {
 };
 
 export default function CreditsPage() {
-  const categories = ['hero', 'periods', 'figures', 'museum', 'landmarks'];
+  const categories = ['hero', 'periods', 'figures', 'events', 'landmarks', 'museum', 'culture'];
 
   return (
     <div>
