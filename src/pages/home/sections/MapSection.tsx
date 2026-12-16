@@ -48,12 +48,9 @@ export default function MapSection() {
             className="order-1 lg:order-2"
           >
             <div className="texture-grain relative overflow-hidden rounded-md border border-line bg-paper p-4 sm:p-8">
-              <div className="absolute left-5 top-5 z-10 rounded-sm bg-[#641E24] px-3 py-1.5 text-[11px] font-semibold tracking-wider text-[#F5F0E6] dark:bg-[#222222] dark:text-[#C9A45C] dark:ring-1 dark:ring-[#C9A45C]/40">
-                BẢN ĐỒ TƯƠNG TÁC — MINH HỌA
-              </div>
-              <VietnamMap className="h-full w-full" />
+              <VietnamMap />
               <div className="mt-2 flex items-center justify-between text-[11px] text-ink-soft">
-                <span>Nguồn: dữ liệu minh họa, sẽ cập nhật bản đồ GIS đầy đủ</span>
+                <span>Đường bờ biển và biên giới: Natural Earth</span>
                 <Link to="/ban-do" className="font-semibold text-[#641E24] hover:underline dark:text-[#C9A45C]">
                   Mở rộng →
                 </Link>

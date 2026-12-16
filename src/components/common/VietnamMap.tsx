@@ -1,62 +1,39 @@
-// Bản đồ Việt Nam đơn giản hóa (minh họa — không dùng cho GIS)
-export default function VietnamMap({ className = '' }: { className?: string }) {
+import type { ReactNode } from 'react';
+import { VIETNAM_PATH, VIEW_H, VIEW_W, project } from '../../data/vietnamGeo';
+
+// Vị trí đảo trong hai quần đảo được vẽ tượng trưng
+const archipelagos = [
+  { name: 'QĐ. Hoàng Sa', label: [112, 17.4], islands: [[111.6, 16.5], [112.3, 16.8], [112.7, 16.2], [111.8, 16], [112.2, 16.4]] },
+  { name: 'QĐ. Trường Sa', label: [113.6, 11.6], islands: [[111.9, 8.6], [113.3, 9.9], [114.4, 10.4], [114.3, 11.1], [113, 8.9], [112.9, 10.7]] },
+];
+
+/** children: lớp điểm đánh dấu HTML, định vị theo % của khung bản đồ */
+export default function VietnamMap({ className = '', children }: { className?: string; children?: ReactNode }) {
   return (
-    <svg viewBox="0 0 400 460" className={className} role="img" aria-label="Bản đồ minh họa Việt Nam">
-      <defs>
-        <linearGradient id="map-land" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#641E24" />
-          <stop offset="100%" stopColor="#3A0E12" />
-        </linearGradient>
-      </defs>
-      <ellipse cx="215" cy="230" rx="160" ry="200" fill="none" stroke="#C9A45C" strokeOpacity="0.15" strokeWidth="1" strokeDasharray="3 6" />
-
-      <path
-        d="M215 30
-           C230 45 235 60 240 75
-           C250 90 262 100 272 110
-           C285 125 295 140 300 155
-           C310 170 315 185 320 200
-           C328 220 335 240 342 260
-           C352 285 360 310 365 335
-           C370 355 368 375 360 390
-           C350 400 335 402 320 398
-           C300 392 285 380 270 365
-           C255 350 245 335 238 320
-           C230 305 225 290 220 275
-           C215 260 212 245 208 230
-           C200 210 190 195 180 185
-           C168 172 158 160 152 148
-           C145 135 140 122 138 110
-           C135 95 138 80 145 68
-           C155 52 175 40 195 32
-           C202 29 208 28 215 30 Z"
-        fill="url(#map-land)"
-        stroke="#C9A45C"
-        strokeOpacity="0.6"
-        strokeWidth="1.5"
-      />
-
-      <path d="M165 150 C200 165 240 175 290 185" stroke="#C9A45C" strokeOpacity="0.3" strokeWidth="1" fill="none" />
-      <path d="M180 250 C230 260 280 270 330 280" stroke="#C9A45C" strokeOpacity="0.3" strokeWidth="1" fill="none" />
-
-      <text x="185" y="135" fill="#C9A45C" fontSize="11" fontFamily="Be Vietnam Pro" opacity="0.8">BẮC BỘ</text>
-      <text x="225" y="215" fill="#C9A45C" fontSize="11" fontFamily="Be Vietnam Pro" opacity="0.8">TRUNG BỘ</text>
-      <text x="300" y="300" fill="#C9A45C" fontSize="11" fontFamily="Be Vietnam Pro" opacity="0.8">NAM BỘ</text>
-      <text x="140" y="330" fill="#C9A45C" fontSize="9" fontFamily="Be Vietnam Pro" opacity="0.5">HOÀNG SA</text>
-      <text x="352" y="80" fill="#C9A45C" fontSize="9" fontFamily="Be Vietnam Pro" opacity="0.5">TRƯỜNG SA</text>
-
-      {[
-        { x: 205, y: 105 },
-        { x: 240, y: 200 },
-        { x: 320, y: 300 },
-        { x: 330, y: 210 },
-        { x: 190, y: 160 },
-      ].map((h, i) => (
-        <g key={i}>
-          <circle cx={h.x} cy={h.y} r="5" fill="#C9A45C" opacity="0.9" />
-          <circle cx={h.x} cy={h.y} r="10" fill="none" stroke="#C9A45C" strokeOpacity="0.5" strokeWidth="1" />
-        </g>
-      ))}
-    </svg>
+    <div className={`relative ${className}`}>
+      <svg viewBox={`0 0 ${VIEW_W} ${VIEW_H}`} className="h-auto w-full" role="img" aria-label="Bản đồ Việt Nam, gồm quần đảo Hoàng Sa và Trường Sa">
+        <path d={VIETNAM_PATH} className="fill-[#641E24] stroke-[#C9A45C] dark:fill-[#3d2a22]" strokeWidth="0.8" strokeLinejoin="round" />
+        {archipelagos.map((a) => {
+          const l = project(a.label[0], a.label[1]);
+          return (
+            <g key={a.name}>
+              {a.islands.map(([lon, lat]) => {
+                const p = project(lon, lat);
+                return <circle key={`${lon}-${lat}`} cx={p.x} cy={p.y} r="2.5" className="fill-[#641E24] dark:fill-[#C9A45C]" />;
+              })}
+              <text x={l.x} y={l.y} textAnchor="middle" fontSize="13" fontWeight="600" className="fill-ink">{a.name}</text>
+              <text x={l.x} y={l.y + 14} textAnchor="middle" fontSize="10" className="fill-ink-soft">(Việt Nam)</text>
+            </g>
+          );
+        })}
+        <text x={project(111, 13.6).x} y={project(111, 13.6).y} textAnchor="middle" fontSize="15" fontStyle="italic" className="fill-ink-soft">Biển Đông</text>
+      </svg>
+      {children}
+    </div>
   );
 }
+
+export const pinPosition = (lon: number, lat: number) => {
+  const p = project(lon, lat);
+  return { left: `${(p.x / VIEW_W) * 100}%`, top: `${(p.y / VIEW_H) * 100}%` };
+};
