@@ -36,7 +36,7 @@ export default function HistoryPage() {
                 key={e}
                 type="button"
                 onClick={() => setEra(e)}
-                className={`rounded-sm border px-4 py-2 text-sm font-medium transition-all ${
+                className={`rounded-sm border px-4 py-2.5 min-h-11 text-sm font-medium transition-all ${
                   era === e
                     ? 'border-[#641E24] bg-[#641E24] text-[#F5F0E6] dark:border-[#C9A45C] dark:bg-[#C9A45C] dark:text-[#171717]'
                     : 'border-line text-ink-soft hover:border-[#C9A45C] hover:text-[#641E24] dark:hover:text-[#C9A45C]'
@@ -47,7 +47,7 @@ export default function HistoryPage() {
             ))}
           </div>
 
-          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-8 grid gap-5 sm:mt-10 sm:grid-cols-2 sm:gap-6 min-[480px]:grid-cols-2 lg:grid-cols-3">
             {filtered.map((p) => (
               <HistoryCard key={p.slug} period={p} />
             ))}

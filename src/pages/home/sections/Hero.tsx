@@ -64,12 +64,12 @@ function HeroScene() {
 
 export default function Hero() {
   return (
-    <section className="relative flex min-h-[100svh] items-center overflow-hidden bg-[#171717] text-[#F5F0E6]">
+    <section className="relative flex min-h-[88svh] items-center overflow-hidden bg-[#171717] text-[#F5F0E6] sm:min-h-[92svh] lg:min-h-[100svh]">
       <HeroScene />
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#171717]/90 via-[#171717]/55 to-transparent" />
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#171717] via-transparent to-[#171717]/40" />
 
-      <div className="relative z-10 mx-auto w-full max-w-7xl px-4 pb-24 pt-28 sm:px-6 lg:px-8">
+      <div className="relative z-10 mx-auto w-full max-w-7xl px-4 pb-20 pt-24 sm:px-6 sm:pb-24 sm:pt-28 lg:px-8">
         <motion.p
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -106,14 +106,14 @@ export default function Hero() {
           transition={{ duration: 0.7, delay: 0.6 }}
           className="mt-9 flex flex-wrap items-center gap-4"
         >
-          <Button to="/lich-su" variant="primary" className="!bg-[#C9A45C] !text-[#171717] hover:!bg-[#D9BC7E]">
+          <Button to="/lich-su" variant="primary" className="!bg-[#C9A45C] !text-[#171717] hover:!bg-[#D9BC7E] max-sm:w-full">
             <Compass className="h-4 w-4" />
             Khám phá lịch sử
           </Button>
           <Button
             to="/hoc-tap"
             variant="outline"
-            className="!border-[#F5F0E6]/40 !text-[#F5F0E6] hover:!border-[#C9A45C] hover:!text-[#C9A45C]"
+            className="!border-[#F5F0E6]/40 !text-[#F5F0E6] hover:!border-[#C9A45C] hover:!text-[#C9A45C] max-sm:w-full"
           >
             <GraduationCap className="h-4 w-4" />
             Bắt đầu hành trình
@@ -125,7 +125,7 @@ export default function Hero() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.8, delay: 0.9 }}
-          className="mt-14 flex flex-wrap gap-x-10 gap-y-6 border-t border-[#F5F0E6]/15 pt-8"
+          className="mt-12 flex flex-wrap gap-x-8 gap-y-5 border-t border-[#F5F0E6]/15 pt-7 sm:mt-14 sm:gap-x-10 sm:pt-8"
         >
           {[
             ['2.000+', 'Năm lịch sử'],

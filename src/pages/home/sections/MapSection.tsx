@@ -7,7 +7,7 @@ import VietnamMap from '../../../components/common/VietnamMap';
 
 export default function MapSection() {
   return (
-    <section className="border-y border-line bg-paper-alt py-20 sm:py-28">
+    <section className="border-y border-line bg-paper-alt py-14 sm:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid items-center gap-12 lg:grid-cols-2">
           <div className="order-2 lg:order-1">

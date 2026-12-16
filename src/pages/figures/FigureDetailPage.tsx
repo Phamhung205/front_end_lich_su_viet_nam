@@ -40,7 +40,7 @@ export default function FigureDetailPage() {
 
         <div className="mt-10">
           <h2 className="font-display text-2xl font-bold">Nhân vật khác</h2>
-          <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-5 grid gap-4 sm:grid-cols-2 min-[480px]:grid-cols-2 lg:grid-cols-4">
             {others.map((f) => (
               <Link
                 key={f.slug}

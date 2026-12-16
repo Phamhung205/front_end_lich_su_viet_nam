@@ -39,10 +39,10 @@ export default function MapPage() {
                   type="button"
                   onClick={() => setSelected(s)}
                   style={{ left: `${(s.x / 400) * 100}%`, top: `${(s.y / 460) * 100}%` }}
-                  className="group absolute -translate-x-1/2 -translate-y-1/2"
+                  className="group absolute flex h-11 w-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center"
                   aria-label={s.name}
                 >
-                  <span className="relative flex h-6 w-6 items-center justify-center">
+                  <span className="pointer-events-none relative flex h-6 w-6 items-center justify-center">
                     <span className="absolute h-full w-full animate-ping rounded-full bg-[#641E24]/40 dark:bg-[#C9A45C]/40" style={{ animationDuration: '2.4s' }} />
                     <span className="h-3.5 w-3.5 rounded-full border-2 border-[#F5F0E6] bg-[#641E24] shadow-md transition-transform group-hover:scale-125 dark:border-[#171717] dark:bg-[#C9A45C]" />
                   </span>

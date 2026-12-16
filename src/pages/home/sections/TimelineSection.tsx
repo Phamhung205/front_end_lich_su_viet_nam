@@ -10,7 +10,7 @@ const featured = timeline.filter((e) =>
 
 export default function TimelineSection() {
   return (
-    <section className="border-y border-line bg-paper-alt py-20 sm:py-28">
+    <section className="border-y border-line bg-paper-alt py-14 sm:py-24">
       <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           align="center"

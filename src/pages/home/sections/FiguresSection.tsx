@@ -7,7 +7,7 @@ import { figures } from '../../../data/figures';
 export default function FiguresSection() {
   const featured = figures.slice(0, 8);
   return (
-    <section className="bg-paper py-20 sm:py-28">
+    <section className="bg-paper py-14 sm:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <SectionHeading
@@ -24,7 +24,7 @@ export default function FiguresSection() {
           </Link>
         </div>
 
-        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-10 grid gap-5 sm:mt-12 sm:grid-cols-2 lg:grid-cols-4 min-[480px]:grid-cols-2">
           {featured.map((f, i) => (
             <FigureCard key={f.slug} figure={f} index={i} />
           ))}

@@ -14,7 +14,7 @@ export default function LearningSection() {
   const featured = lessons.slice(0, 4);
 
   return (
-    <section className="bg-paper py-20 sm:py-28">
+    <section className="bg-paper py-14 sm:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid gap-12 lg:grid-cols-5">
           {/* Cột giới thiệu */}

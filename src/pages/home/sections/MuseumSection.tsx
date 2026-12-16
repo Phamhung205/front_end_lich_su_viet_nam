@@ -8,7 +8,7 @@ import { museumItems } from '../../../data/museum';
 
 export default function MuseumSection() {
   return (
-    <section className="bg-[#171717] py-20 text-[#F5F0E6] sm:py-28">
+    <section className="bg-[#171717] py-14 text-[#F5F0E6] sm:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
           <SectionHeading

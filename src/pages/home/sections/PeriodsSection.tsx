@@ -6,7 +6,7 @@ import { periods } from '../../../data/periods';
 
 export default function PeriodsSection() {
   return (
-    <section id="kham-pha" className="bg-paper py-20 sm:py-28">
+    <section id="kham-pha" className="bg-paper py-14 sm:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <SectionHeading
@@ -23,7 +23,7 @@ export default function PeriodsSection() {
           </Link>
         </div>
 
-        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-10 grid gap-5 sm:mt-12 sm:grid-cols-2 sm:gap-6 min-[480px]:grid-cols-2 lg:grid-cols-3">
           {periods.map((p) => (
             <HistoryCard key={p.slug} period={p} />
           ))}

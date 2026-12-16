@@ -6,7 +6,7 @@ import { aiFaq } from '../../../data/museum';
 
 export default function AiSection() {
   return (
-    <section className="bg-paper-alt py-20 sm:py-28">
+    <section className="bg-paper-alt py-14 sm:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid items-center gap-12 lg:grid-cols-2">
           {/* Cột giới thiệu */}
@@ -62,7 +62,7 @@ export default function AiSection() {
               </span>
             </div>
 
-            <div className="flex h-72 flex-col gap-3 overflow-y-auto p-5">
+            <div className="flex h-64 flex-col gap-3 overflow-y-auto p-5 sm:h-72">
               {aiFaq.slice(0, 3).map((item, i) => (
                 <div key={i} className="space-y-2">
                   <div className="ml-auto max-w-[85%] rounded-lg rounded-br-sm bg-[#641E24] px-3.5 py-2.5 text-sm text-[#F5F0E6] dark:bg-[#3A0E12]">

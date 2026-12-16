@@ -60,7 +60,7 @@ export default function AiPage() {
       <section className="bg-paper py-10 sm:py-14">
         <div className="mx-auto flex max-w-3xl flex-col px-4 sm:px-6 lg:px-8">
           {/* Khung chat */}
-          <div className="flex h-[55vh] min-h-[380px] flex-col overflow-hidden rounded-md border border-line bg-paper-alt shadow-[0_30px_60px_-30px_rgba(0,0,0,0.3)]">
+          <div className="flex h-[55vh] min-h-[320px] flex-col overflow-hidden rounded-md border border-line bg-paper-alt shadow-[0_30px_60px_-30px_rgba(0,0,0,0.3)] sm:min-h-[380px]">
             <div className="flex items-center gap-3 border-b border-line bg-[#641E24] px-5 py-3.5 dark:bg-[#222222]">
               <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#C9A45C]/20 text-[#C9A45C]">
                 <Bot className="h-5 w-5" />
@@ -126,7 +126,7 @@ export default function AiPage() {
                 e.preventDefault();
                 send();
               }}
-              className="flex items-center gap-2 border-t border-line p-4"
+              className="flex items-center gap-2 border-t border-line p-4 pb-[max(1rem,env(safe-area-inset-bottom))]"
             >
               <input
                 type="text"
@@ -155,7 +155,7 @@ export default function AiPage() {
                   key={f.q}
                   type="button"
                   onClick={() => send(f.q)}
-                  className="rounded-full border border-line bg-paper-alt px-4 py-2 text-xs text-ink-soft transition-all hover:border-[#C9A45C] hover:text-[#641E24] dark:hover:text-[#C9A45C]"
+                  className="rounded-full border border-line bg-paper-alt px-4 py-2.5 text-xs text-ink-soft transition-all hover:border-[#C9A45C] hover:text-[#641E24] dark:hover:text-[#C9A45C]"
                 >
                   {f.q}
                 </button>

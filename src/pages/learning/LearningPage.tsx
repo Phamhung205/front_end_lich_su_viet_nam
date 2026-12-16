@@ -47,7 +47,7 @@ export default function LearningPage() {
                   </span>
                   <button
                     type="button"
-                    className="rounded-sm bg-[#641E24] px-4 py-2 text-xs font-semibold text-[#F5F0E6] transition-colors hover:bg-[#7E2A30] dark:bg-[#C9A45C] dark:text-[#171717] dark:hover:bg-[#D9BC7E]"
+                    className="rounded-sm bg-[#641E24] px-4 py-2.5 min-h-11 text-xs font-semibold text-[#F5F0E6] transition-colors hover:bg-[#7E2A30] dark:bg-[#C9A45C] dark:text-[#171717] dark:hover:bg-[#D9BC7E]"
                   >
                     Bắt đầu học
                   </button>

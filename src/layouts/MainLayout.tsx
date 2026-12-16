@@ -13,7 +13,7 @@ export default function MainLayout() {
   return (
     <div className="flex min-h-screen flex-col">
       <Header />
-      <main className="flex-1 pt-16 lg:pt-[4.5rem]">
+      <main className="flex-1 pt-[calc(4rem+env(safe-area-inset-top))] lg:pt-[calc(4.5rem+env(safe-area-inset-top))]">
         <Outlet />
       </main>
       <Footer />

@@ -12,7 +12,7 @@ export default function FiguresPage() {
       />
       <section className="bg-paper py-14 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid gap-5 sm:grid-cols-2 sm:gap-6 min-[480px]:grid-cols-2 lg:grid-cols-4">
             {figures.map((f, i) => (
               <FigureCard key={f.slug} figure={f} index={i} />
             ))}

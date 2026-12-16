@@ -28,7 +28,7 @@ export default function MuseumPage() {
                 key={c}
                 type="button"
                 onClick={() => setCat(c)}
-                className={`rounded-sm border px-4 py-2 text-sm font-medium transition-all ${
+                className={`rounded-sm border px-4 py-2.5 min-h-11 text-sm font-medium transition-all ${
                   cat === c
                     ? 'border-[#641E24] bg-[#641E24] text-[#F5F0E6] dark:border-[#C9A45C] dark:bg-[#C9A45C] dark:text-[#171717]'
                     : 'border-line text-ink-soft hover:border-[#C9A45C] hover:text-[#641E24] dark:hover:text-[#C9A45C]'
