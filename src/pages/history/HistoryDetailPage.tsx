@@ -2,6 +2,8 @@ import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, Clock } from 'lucide-react';
 import PageHero from '../../components/common/PageHero';
 import EraArt from '../../components/common/EraArt';
+import HeritageImage from '../../components/common/HeritageImage';
+import { getImageByPath } from '../../data/imageLibrary';
 import { periods, getPeriodBySlug } from '../../data/periods';
 
 export default function HistoryDetailPage() {
@@ -33,7 +35,16 @@ export default function HistoryDetailPage() {
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         <div className="grid gap-10 lg:grid-cols-3">
           <div className="lg:col-span-2">
-            <EraArt tone={period.tone} label={period.name} className="mb-8 h-64 rounded-md sm:h-80" />
+            {period.image ? (
+              <HeritageImage
+                src={period.image}
+                alt={getImageByPath(period.image)?.alt ?? period.name}
+                className="mb-8 h-64 rounded-md sm:h-80"
+                fallback={<EraArt tone={period.tone} label={period.name} className="mb-8 h-64 rounded-md sm:h-80" />}
+              />
+            ) : (
+              <EraArt tone={period.tone} label={period.name} className="mb-8 h-64 rounded-md sm:h-80" />
+            )}
             <div className="prose-custom">
               <p className="text-lg leading-relaxed text-ink-soft">{period.description}</p>
             </div>

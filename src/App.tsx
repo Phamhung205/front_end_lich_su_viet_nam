@@ -12,6 +12,7 @@ import LearningPage from './pages/learning/LearningPage';
 import QuizPage from './pages/learning/QuizPage';
 import AiPage from './pages/ai/AiPage';
 import LoginPage from './pages/auth/LoginPage';
+import CreditsPage from './pages/CreditsPage';
 import NotFoundPage from './pages/NotFoundPage';
 
 export default function App() {
@@ -31,6 +32,7 @@ export default function App() {
             <Route path="thu-thach" element={<QuizPage />} />
             <Route path="tro-ly-ai" element={<AiPage />} />
             <Route path="dang-nhap" element={<LoginPage />} />
+            <Route path="nguon-anh" element={<CreditsPage />} />
             <Route path="*" element={<NotFoundPage />} />
           </Route>
         </Routes>

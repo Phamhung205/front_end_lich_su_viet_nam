@@ -1,6 +1,8 @@
 import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import PageHero from '../../components/common/PageHero';
+import HeritageImage from '../../components/common/HeritageImage';
+import { getImageByPath } from '../../data/imageLibrary';
 import { figures, getFigureBySlug } from '../../data/figures';
 
 export default function FigureDetailPage() {
@@ -29,6 +31,13 @@ export default function FigureDetailPage() {
       </PageHero>
 
       <div className="mx-auto max-w-4xl px-4 py-14 sm:px-6 lg:px-8">
+        {figure.image && (
+          <HeritageImage
+            src={figure.image}
+            alt={getImageByPath(figure.image)?.alt ?? figure.name}
+            className="mb-8 h-72 overflow-hidden rounded-md border border-line sm:h-96"
+          />
+        )}
         <div className="rounded-md border border-line bg-paper-alt p-6 sm:p-10">
           <p className="text-lg leading-relaxed text-ink-soft">{figure.description}</p>
           {figure.quote && (

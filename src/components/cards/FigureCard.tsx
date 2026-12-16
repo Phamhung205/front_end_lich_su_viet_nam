@@ -2,6 +2,8 @@ import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ArrowRight, Quote } from 'lucide-react';
 import type { HistoricalFigure } from '../../types';
+import HeritageImage from '../common/HeritageImage';
+import { getImageByPath } from '../../data/imageLibrary';
 
 interface FigureCardProps {
   figure: HistoricalFigure;
@@ -33,8 +35,26 @@ export default function FigureCard({ figure, index = 0 }: FigureCardProps) {
         className="group flex h-full flex-col overflow-hidden rounded-md border border-line bg-paper-alt transition-all duration-500 hover:-translate-y-1 hover:border-[#C9A45C]/60 hover:shadow-[0_24px_48px_-24px_rgba(100,30,36,0.35)]"
       >
         <div className={`relative flex h-48 items-center justify-center bg-gradient-to-br ${artClasses[tone]} sm:h-56`}>
-          <span className="font-display text-6xl font-bold opacity-90 sm:text-7xl">{initials}</span>
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(255,255,255,0.12),transparent_60%)]" />
+          {figure.image ? (
+            <HeritageImage
+              src={figure.image}
+              alt={getImageByPath(figure.image)?.alt ?? figure.name}
+              className="absolute inset-0 h-full w-full"
+              imgClassName="transition-transform duration-700 group-hover:scale-105"
+              fallback={
+                <div className="flex h-full w-full items-center justify-center">
+                  <span className="font-display text-6xl font-bold opacity-90 sm:text-7xl">{initials}</span>
+                  <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(255,255,255,0.12),transparent_60%)]" />
+                </div>
+              }
+            />
+          ) : (
+            <>
+              <span className="font-display text-6xl font-bold opacity-90 sm:text-7xl">{initials}</span>
+              <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(255,255,255,0.12),transparent_60%)]" />
+            </>
+          )}
+          <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-black/10" />
           <span className="absolute bottom-3 left-4 text-[11px] font-medium uppercase tracking-[0.18em] opacity-80">
             {figure.era}
           </span>

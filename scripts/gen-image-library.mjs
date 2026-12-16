@@ -5,16 +5,20 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 
-const load = (f) => (existsSync(join(ROOT, 'scripts', f)) ? JSON.parse(readFileSync(join(ROOT, 'scripts', f), 'utf8')) : []);
-const recs = [...load('image-results.json'), ...load('image-results-fix.json'), ...load('image-results-exact.json')];
+const load = (f, src) =>
+  (existsSync(join(ROOT, 'scripts', f)) ? JSON.parse(readFileSync(join(ROOT, 'scripts', f), 'utf8')).map((r) => ({ ...r, _src: src })) : []);
+const recs = [
+  ...load('image-results.json', 'image-results.json'),
+  ...load('image-results-fix.json', 'image-results-fix.json'),
+  ...load('image-results-exact.json', 'image-results-exact.json'),
+];
 
 // ưu tiên: exact > fix > gốc (bản found đầu tiên)
 const priority = { 'image-results-exact.json': 3, 'image-results-fix.json': 2, 'image-results.json': 1 };
 const best = new Map();
-for (const [i, r] of recs.entries()) {
+for (const r of recs) {
   if (!r.found) continue;
-  const src = r._src ?? (r.title && r.sourcePage ? 'image-results.json' : 'image-results.json');
-  const pri = priority[src] ?? 1;
+  const pri = priority[r._src] ?? 1;
   const cur = best.get(r.key);
   if (!cur || pri > cur.pri) best.set(r.key, { ...r, pri });
 }
@@ -57,7 +61,7 @@ const VI = {
   'm-xa-cu': { title: 'Bình phong khảm xà cừ', alt: 'Bình phong gỗ khảm xà cừ', desc: 'Tác phẩm mỹ nghệ khảm xà cừ truyền thống.', cat: 'museum', period: 'Thời Tây Sơn – Nguyễn', fig: '', ev: '', acc: 'tư liệu' },
   'm-yen-the': { title: 'Đền thề Yên Thế xưa', alt: 'Ảnh tư liệu đền thề Yên Thế thời Pháp thuộc', desc: 'Ảnh tư liệu lịch sử vùng khởi nghĩa Yên Thế.', cat: 'museum', period: 'Thời Pháp thuộc', fig: '', ev: 'Khởi nghĩa Yên Thế', acc: 'tư liệu' },
   'm-dien-bien-phu': { title: 'Bản đồ chiến dịch Điện Biên Phủ', alt: 'Bản đồ trận địa trong hầm chỉ huy Điện Biên Phủ 1954', desc: 'Bản đồ tư liệu trận đánh Điện Biên Phủ năm 1954.', cat: 'museum', period: '1945 – 1975', fig: 'ho-chi-minh', ev: 'Điện Biên Phủ 1954', acc: 'tư liệu' },
-  'm-tranh-dong-ho', { title: 'Tranh dân gian Đông Hồ', alt: 'Tranh Đông Hồ tại làng Đông Hồ', desc: 'Nghệ thuật tranh dân gian Đông Hồ nổi tiếng.', cat: 'museum', period: '', fig: '', ev: '', acc: 'tư liệu' },
+  'm-tranh-dong-ho': { title: 'Tranh dân gian Đông Hồ', alt: 'Tranh Đông Hồ tại làng Đông Hồ', desc: 'Nghệ thuật tranh dân gian Đông Hồ nổi tiếng.', cat: 'museum', period: '', fig: '', ev: '', acc: 'tư liệu' },
   'm-bia-khue-van': { title: 'Khuê Văn Các – Văn Miếu', alt: 'Đài Khuê Văn Các tại Văn Miếu – Quốc Tử Giám', desc: 'Biểu tượng văn hóa – giáo dục Việt Nam.', cat: 'museum', period: 'Thời Lê', fig: '', ev: '', acc: 'tư liệu' },
   'l-hoang-thanh': { title: 'Hoàng thành Thăng Long', alt: 'Cổng Bắc Hoàng thành Thăng Long', desc: 'Di sản thế giới – kinh đô ngàn năm văn hiến.', cat: 'landmarks', period: 'Thời Lý – Trần', fig: '', ev: '', acc: 'tư liệu' },
   'l-van-mieu': { title: 'Văn Miếu – Quốc Tử Giám', alt: 'Cổng chính Văn Miếu – Quốc Tử Giám', desc: 'Trường đại học đầu tiên của Việt Nam.', cat: 'landmarks', period: 'Thời Lê', fig: '', ev: '', acc: 'tư liệu' },

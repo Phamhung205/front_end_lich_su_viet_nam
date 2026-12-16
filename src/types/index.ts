@@ -6,6 +6,7 @@ export interface HistoryPeriod {
   description: string;
   highlights: string[];
   tone: 'hong' | 'vang' | 'xanh' | 'tim';
+  image?: string;
 }
 
 export interface HistoricalFigure {
@@ -17,6 +18,7 @@ export interface HistoricalFigure {
   shortDesc: string;
   description: string;
   quote?: string;
+  image?: string;
 }
 
 export interface TimelineEvent {
@@ -34,6 +36,7 @@ export interface MuseumItem {
   description: string;
   category: 'Hiện vật' | 'Di tích' | 'Tư liệu' | 'Nghệ thuật';
   tone: 'hong' | 'vang' | 'xanh' | 'tim';
+  image?: string;
 }
 
 export interface Lesson {

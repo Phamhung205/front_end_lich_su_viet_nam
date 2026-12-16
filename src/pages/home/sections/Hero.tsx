@@ -2,70 +2,16 @@ import { motion } from 'framer-motion';
 import { ChevronDown, Compass, GraduationCap } from 'lucide-react';
 import Button from '../../../components/common/Button';
 
-function HeroScene() {
-  return (
-    <svg viewBox="0 0 1440 700" preserveAspectRatio="xMidYMid slice" className="absolute inset-0 h-full w-full" aria-hidden="true">
-      <defs>
-        <linearGradient id="hero-sky" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#3A0E12" />
-          <stop offset="45%" stopColor="#641E24" />
-          <stop offset="100%" stopColor="#171717" />
-        </linearGradient>
-        <radialGradient id="hero-glow" cx="70%" cy="30%" r="55%">
-          <stop offset="0%" stopColor="#C9A45C" stopOpacity="0.35" />
-          <stop offset="100%" stopColor="#C9A45C" stopOpacity="0" />
-        </radialGradient>
-        <linearGradient id="hero-water" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#C9A45C" stopOpacity="0.3" />
-          <stop offset="100%" stopColor="#C9A45C" stopOpacity="0" />
-        </linearGradient>
-      </defs>
-
-      <rect width="1440" height="700" fill="url(#hero-sky)" />
-      <rect width="1440" height="700" fill="url(#hero-glow)" />
-
-      {/* Mặt trăng đồng */}
-      <circle cx="1080" cy="170" r="72" fill="#C9A45C" opacity="0.9" />
-      <circle cx="1080" cy="170" r="100" fill="none" stroke="#C9A45C" strokeOpacity="0.25" strokeWidth="1.5" />
-      <circle cx="1080" cy="170" r="140" fill="none" stroke="#C9A45C" strokeOpacity="0.12" strokeWidth="1" />
-
-      {/* Chim */}
-      <g stroke="#C9A45C" strokeOpacity="0.65" fill="none" strokeWidth="2">
-        <path d="M240 140 q12 -12 24 0 q12 -12 24 0" />
-        <path d="M330 180 q9 -9 18 0 q9 -9 18 0" />
-        <path d="M190 200 q8 -8 16 0 q8 -8 16 0" />
-      </g>
-
-      {/* Dãy núi xa */}
-      <path d="M0 430 L180 300 L320 380 L520 260 L760 400 L980 290 L1200 390 L1440 320 L1440 700 L0 700 Z" fill="#7E2A30" opacity="0.55" />
-      {/* Dãy núi giữa */}
-      <path d="M0 480 L140 380 L300 450 L480 340 L700 470 L920 360 L1160 470 L1440 380 L1440 700 L0 700 Z" fill="#4A161B" opacity="0.85" />
-
-      {/* Kinh thành silhouette */}
-      <g fill="#171717">
-        <rect x="660" y="430" width="120" height="120" />
-        <rect x="650" y="420" width="140" height="14" />
-        <path d="M645 420 L720 380 L795 420 Z" />
-        <rect x="712" y="340" width="16" height="50" />
-        <path d="M700 340 L720 310 L740 340 Z" />
-        <rect x="646" y="470" width="24" height="80" />
-        <path d="M640 470 L658 448 L676 470 Z" />
-        <rect x="790" y="470" width="24" height="80" />
-        <path d="M784 470 L802 448 L820 470 Z" />
-      </g>
-
-      {/* Sông */}
-      <path d="M0 560 C300 520 600 580 900 545 C1150 515 1330 560 1440 540 L1440 700 L0 700 Z" fill="url(#hero-water)" />
-      <path d="M120 600 q60 -10 120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0" stroke="#C9A45C" strokeOpacity="0.35" fill="none" strokeWidth="1.5" />
-      <path d="M200 640 q60 -10 120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0" stroke="#C9A45C" strokeOpacity="0.22" fill="none" strokeWidth="1.5" />
-    </svg>
-  );
-}
-
 export default function Hero() {
   return (
     <section className="relative flex min-h-[88svh] items-center overflow-hidden bg-[#171717] text-[#F5F0E6] sm:min-h-[92svh] lg:min-h-[100svh]">
-      <HeroScene />
+      {/* Ảnh nền lịch sử — Thành nhà Hồ (Wikimedia Commons, CC BY 2.0) */}
+      <img
+        src="/images/hero/hero-main.jpg"
+        alt="Thành nhà Hồ – pháo đài đá thế kỷ XIV"
+        fetchPriority="high"
+        className="absolute inset-0 h-full w-full object-cover object-center"
+      />
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#171717]/90 via-[#171717]/55 to-transparent" />
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#171717] via-transparent to-[#171717]/40" />
 

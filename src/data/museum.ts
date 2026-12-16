@@ -10,6 +10,7 @@ export const museumItems: MuseumItem[] = [
       'Một trong những chiếc trống đồng lớn và đẹp nhất Đông Sơn, nặng 86 kg, đường kính 79 cm với mặt trống ba vòng sao 14 cánh. Đây là biểu tượng nghệ thuật đúc đồng và tinh hoa văn hóa Việt cổ.',
     category: 'Hiện vật',
     tone: 'hong',
+    image: '/images/museum/trong-dong-ngoc-lu.jpg',
   },
   {
     id: 'bia-do-ton',
@@ -60,6 +61,7 @@ export const museumItems: MuseumItem[] = [
       'Bia đá gắn với chiếc đài Khuê Văn Các, biểu tượng của văn hóa – giáo dục Việt Nam, nơi khắc tên 82 trạng nguyên qua các kỳ thi.',
     category: 'Di tích',
     tone: 'hong',
+    image: '/images/museum/bia-khue-van-cac.jpg',
   },
   {
     id: 'thu-tu-binh-dinh',
@@ -70,6 +72,7 @@ export const museumItems: MuseumItem[] = [
       'Sưu tập tư liệu, ảnh và văn bản về cuộc khởi nghĩa của Hoàng Hoa Thám — một trong những phong trào chống Pháp tiêu biểu nhất giai đoạn cuối thế kỷ XIX.',
     category: 'Tư liệu',
     tone: 'xanh',
+    image: '/images/museum/khoi-nghia-yen-the.jpg',
   },
   {
     id: 'anh-tu-dien-bien-phu',
@@ -80,6 +83,7 @@ export const museumItems: MuseumItem[] = [
       'Bộ sưu tập ảnh hiếm về chiến dịch Điện Biên Phủ — từ tuyến đường mòn Trường Sơn đến khoảnh khắc quân địch giơ cờ trắng đầu hàng.',
     category: 'Tư liệu',
     tone: 'vang',
+    image: '/images/museum/anh-tu-lieu-dien-bien-phu.jpg',
   },
   {
     id: 'bua-xuong-duoc',
@@ -90,6 +94,7 @@ export const museumItems: MuseumItem[] = [
       'Tranh dân gian Đông Hồ về cảnh nông nghiệp — minh họa đời sống sản xuất và bản sắc văn hóa Việt Nam qua màu sắc tươi sáng, chủ đề gần gũi.',
     category: 'Nghệ thuật',
     tone: 'tim',
+    image: '/images/museum/tranh-dong-ho.jpg',
   },
   {
     id: 'xa-duong-thoi-ly',
@@ -100,6 +105,7 @@ export const museumItems: MuseumItem[] = [
       'Hiện vật chạm khắc tinh xảo từ xà cừ với hình rồng, phượng — sản phẩm mỹ nghệ cung đình đạt đỉnh cao thời Nguyễn.',
     category: 'Nghệ thuật',
     tone: 'hong',
+    image: '/images/museum/xa-cu-hue.jpg',
   },
 ];
 

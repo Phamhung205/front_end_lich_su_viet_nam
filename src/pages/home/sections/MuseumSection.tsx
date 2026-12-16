@@ -3,7 +3,7 @@ import { ArrowRight, Landmark, ScrollText } from 'lucide-react';
 import { motion } from 'framer-motion';
 import SectionHeading from '../../../components/common/SectionHeading';
 import MuseumCard from '../../../components/cards/MuseumCard';
-import EraArt from '../../../components/common/EraArt';
+import HeritageImage from '../../../components/common/HeritageImage';
 import { museumItems } from '../../../data/museum';
 
 export default function MuseumSection() {
@@ -34,9 +34,14 @@ export default function MuseumSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-60px' }}
             transition={{ duration: 0.6 }}
-            className="relative overflow-hidden rounded-md lg:col-span-3"
+            className="group relative overflow-hidden rounded-md lg:col-span-3"
           >
-            <EraArt tone="vang" label="Trống đồng Ngọc Lũ" className="h-72 sm:h-96" />
+            <HeritageImage
+              src="/images/museum/trong-dong-ngoc-lu.jpg"
+              alt="Trống đồng Ngọc Lũ – bảo vật quốc gia"
+              className="h-72 sm:h-96"
+              imgClassName="transition-transform duration-700 group-hover:scale-105"
+            />
             <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#171717] via-[#171717]/70 to-transparent p-6 pt-16">
               <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#C9A45C]">Hiện vật tiêu biểu</p>
               <h3 className="mt-2 font-display text-2xl font-bold sm:text-3xl">Trống đồng Ngọc Lũ</h3>

@@ -2,6 +2,8 @@ import { motion } from 'framer-motion';
 import { ArrowUpRight, MapPin } from 'lucide-react';
 import type { MuseumItem } from '../../types';
 import EraArt from '../common/EraArt';
+import HeritageImage from '../common/HeritageImage';
+import { getImageByPath } from '../../data/imageLibrary';
 
 interface MuseumCardProps {
   item: MuseumItem;
@@ -24,7 +26,17 @@ export default function MuseumCard({ item, index = 0 }: MuseumCardProps) {
       transition={{ duration: 0.55, delay: (index % 3) * 0.08, ease: [0.22, 1, 0.36, 1] }}
       className="group flex h-full flex-col overflow-hidden rounded-md border border-line bg-paper-alt transition-all duration-500 hover:-translate-y-1 hover:border-[#C9A45C]/60 hover:shadow-[0_24px_48px_-24px_rgba(100,30,36,0.35)]"
     >
-      <EraArt tone={item.tone} className="h-44" />
+      {item.image ? (
+        <HeritageImage
+          src={item.image}
+          alt={getImageByPath(item.image)?.alt ?? item.name}
+          className="h-44"
+          imgClassName="transition-transform duration-700 group-hover:scale-105"
+          fallback={<EraArt tone={item.tone} className="h-44" />}
+        />
+      ) : (
+        <EraArt tone={item.tone} className="h-44" />
+      )}
       <div className="flex flex-1 flex-col gap-2.5 p-5">
         <div className="flex items-center justify-between gap-2">
           <span className="rounded-sm border border-[#641E24]/30 px-2 py-0.5 text-[11px] font-semibold tracking-wide text-[#641E24] dark:border-[#C9A45C]/40 dark:text-[#C9A45C]">

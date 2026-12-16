@@ -91,7 +91,12 @@ export default function Footer() {
         <div className="rule-gold mt-12 opacity-30" />
 
         <div className="mt-6 flex flex-col items-center justify-between gap-3 text-xs text-[#F5F0E6]/50 sm:flex-row">
-          <p>© {new Date().getFullYear()} VIỆT SỬ — Hành trình nghìn năm dân tộc. Bảo lưu mọi quyền.</p>
+          <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-6">
+            <p>© {new Date().getFullYear()} VIỆT SỬ — Hành trình nghìn năm dân tộc. Bảo lưu mọi quyền.</p>
+            <Link to="/nguon-anh" className="text-[#C9A45C] underline-offset-4 transition-colors hover:text-[#F5F0E6] hover:underline">
+              Nguồn hình ảnh & giấy phép
+            </Link>
+          </div>
           <p className="font-display italic">"Dân tộc ta có truyền thống yêu nước nồng nàn"</p>
         </div>
       </div>

@@ -7,6 +7,8 @@ export const figures: HistoricalFigure[] = [
     title: 'Những nữ anh hùng đầu tiên của dân tộc',
     years: 'Thế kỷ I',
     era: 'Thời kỳ Bắc thuộc',
+    image: '/images/figures/hai-ba-trung.jpg',
+    
     shortDesc:
       'Trưng Trắc và Trưng Nhị đứng lên khởi nghĩa đánh đuổi quân Tô Định, giành lại độc lập cho 65 huyện Lĩnh Nam.',
     description:
@@ -19,6 +21,8 @@ export const figures: HistoricalFigure[] = [
     title: 'Tổng soái ba lần đại thắng quân Nguyên – Mông',
     years: '1228 – 1300',
     era: 'Thời Lý – Trần',
+    image: '/images/figures/tran-hung-dao.jpg',
+    
     shortDesc:
       'Nhà quân sự thiên tài chỉ huy quân dân Đại Việt ba lần đánh bại đạo quân Mông – Nguyên hùng mạnh nhất thế giới.',
     description:
@@ -31,6 +35,8 @@ export const figures: HistoricalFigure[] = [
     title: 'Danh tướng phá Tống, mở mang bờ cõi phía Bắc',
     years: '1019 – 1105',
     era: 'Thời Lý',
+    image: '/images/figures/ly-thuong-kiet.jpg',
+    
     shortDesc:
       'Chỉ huy đại quân chủ động đánh vào đất Tống, giành lại vùng đất phía Bắc sông Cả và viết Bài thơ thần "Nam quốc sơn hà".',
     description:
@@ -43,6 +49,8 @@ export const figures: HistoricalFigure[] = [
     title: 'Thiên tài quân sự của khởi nghĩa Tây Sơn',
     years: '1753 – 1792',
     era: 'Thời Tây Sơn – Nguyễn',
+    image: '/images/figures/quang-trung-nguyen-hue.jpg',
+    
     shortDesc:
       'Chỉ huy cuộc kháng chiến lẫy lừng, đại phá 5 vạn quân Xiêm và 29 vạn quân Thanh, thống nhất giang sơn.',
     description:
@@ -55,6 +63,8 @@ export const figures: HistoricalFigure[] = [
     title: 'Người anh hùng khởi nghĩa Lam Sơn',
     years: '1385 – 1433',
     era: 'Thời Lê',
+    image: '/images/figures/le-loi.jpg',
+    
     shortDesc:
       'Phát động khởi nghĩa Lam Sơn đánh đuổi quân Minh, giành lại độc lập và lên ngôi hoàng đế năm 1428.',
     description:
@@ -67,6 +77,8 @@ export const figures: HistoricalFigure[] = [
     title: 'Người chấm dứt 1.000 năm Bắc thuộc',
     years: '897 – 944',
     era: 'Thời Ngô – Đinh – Tiền Lê',
+    image: '/images/figures/ngo-quyen.jpg',
+    
     shortDesc:
       'Đại thắng quân Nam Hán trên sông Bạch Đằng năm 938, xưng vương, mở đầu kỷ nguyên độc lập lâu dài.',
     description:
@@ -79,6 +91,8 @@ export const figures: HistoricalFigure[] = [
     title: 'Người sáng lập nước Việt Nam Dân chủ Cộng hòa',
     years: '1890 – 1969',
     era: 'Việt Nam 1945–1975',
+    image: '/images/figures/ho-chi-minh.jpg',
+    
     shortDesc:
       'Lãnh tụ cách mạng vĩ đại, đọc Tuyên ngôn Độc lập khai sinh nước Việt Nam Dân chủ Cộng hòa ngày 2/9/1945.',
     description:
@@ -91,6 +105,8 @@ export const figures: HistoricalFigure[] = [
     title: 'Nhà chính trị – nhà văn kiệt xuất thời Lê sơ',
     years: '1380 – 1442',
     era: 'Thời Lê',
+    image: '/images/figures/nguyen-trai.jpg',
+    
     shortDesc:
       'Cố vấn tối cao của khởi nghĩa Lam Sơn, tác giả "Bình Ngô đại cáo" — áng thơ bất hủ và nguyên tắc ngoại giao "lấy đại nghĩa thắng hung tàn".',
     description:
