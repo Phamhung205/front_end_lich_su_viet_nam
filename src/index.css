@@ -1,0 +1,79 @@
+@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&display=swap');
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --color-do: #641E24;
+  --color-dong: #C9A45C;
+  --color-than: #171717;
+  --color-nen-phu: #222222;
+
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-paper: var(--paper);
+  --color-paper-alt: var(--paper-alt);
+  --color-line: var(--line);
+
+  --font-sans: "Be Vietnam Pro", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Playfair Display", "Be Vietnam Pro", serif;
+}
+
+:root {
+  --paper: #F5F0E6;
+  --paper-alt: #FFFFFF;
+  --ink: #252525;
+  --ink-soft: #5C5648;
+  --line: rgba(100, 30, 36, 0.16);
+  --surface-glow: rgba(201, 164, 92, 0.10);
+}
+
+.dark {
+  --paper: #171717;
+  --paper-alt: #222222;
+  --ink: #F5F0E6;
+  --ink-soft: #B8AE97;
+  --line: rgba(201, 164, 92, 0.18);
+  --surface-glow: rgba(201, 164, 92, 0.06);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: #641E24;
+  color: #F5F0E6;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* Hairline gold rule used across sections */
+.rule-gold {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #C9A45C 20%, #C9A45C 80%, transparent);
+  opacity: 0.5;
+}
+
+/* Subtle paper grain for hero / large panels */
+.texture-grain {
+  background-image:
+    radial-gradient(circle at 20% 30%, rgba(201, 164, 92, 0.08) 0%, transparent 45%),
+    radial-gradient(circle at 80% 70%, rgba(100, 30, 36, 0.10) 0%, transparent 50%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
